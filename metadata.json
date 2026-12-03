@@ -1,0 +1,8 @@
+{
+  "name": "Remix -v.82 Ceylon Organics",
+  "description": "Premium certified organic forest garden spices and teas from Sri Lanka, with interactive mobile live camera asset shooters and cloud database integrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

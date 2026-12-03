@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="description" content="Premium certified organic forest garden spices and teas from Sri Lanka, with admin-controlled product media tools and cloud database integrations." />
+    <meta property="og:title" content="Ceylon Organics" />
+    <meta property="og:description" content="Premium certified organic forest garden spices and teas from Sri Lanka, with admin-controlled product media tools and cloud database integrations." />
+    <title>Ceylon Organics</title>
+    <script>
+      (function() {
+        window.addEventListener('unhandledrejection', function(event) {
+          var reason = event && event.reason;
+          var msg = (reason && (reason.message || reason.stack)) || String(reason || '');
+          if (msg.includes('WebSocket') || msg.includes('createWebSocketModuleRunnerTransport') || msg.includes('@vite/client')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+
+        window.addEventListener('error', function(event) {
+          var msg = (event && (event.message || event.filename)) || '';
+          if (msg.includes('@vite/client') || msg.includes('WebSocket') || msg.includes('createWebSocketModuleRunnerTransport')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return true;
+          }
+        }, true);
+
+        var OriginalWebSocket = window.WebSocket;
+        if (OriginalWebSocket) {
+          class DummyWebSocket extends EventTarget {
+            constructor(url, protocols) {
+              super();
+              this.url = url;
+              this.protocols = protocols;
+              this.readyState = 1;
+              this.CONNECTING = 0;
+              this.OPEN = 1;
+              this.CLOSING = 2;
+              this.CLOSED = 3;
+              this.binaryType = 'blob';
+              this.bufferedAmount = 0;
+              this.extensions = '';
+              this.protocol = typeof protocols === 'string' ? protocols : '';
+              this.onopen = null;
+              this.onclose = null;
+              this.onerror = null;
+              this.onmessage = null;
+              setTimeout(() => {
+                const openEv = new Event('open');
+                this.dispatchEvent(openEv);
+                if (typeof this.onopen === 'function') this.onopen(openEv);
+              }, 0);
+            }
+            send() {}
+            close() {
+              this.readyState = 3;
+              const closeEv = new Event('close');
+              this.dispatchEvent(closeEv);
+              if (typeof this.onclose === 'function') this.onclose(closeEv);
+            }
+          }
+
+          window.WebSocket = function(url, protocols) {
+            var isViteWs = false;
+            if (typeof protocols === 'string' && (protocols.includes('vite') || protocols === 'vite-hmr' || protocols === 'vite-ping')) {
+              isViteWs = true;
+            } else if (Array.isArray(protocols) && protocols.some(function(p) { return typeof p === 'string' && p.includes('vite'); })) {
+              isViteWs = true;
+            } else if (typeof url === 'string' && (url.includes('token=') || url.includes('vite') || url.includes('3000'))) {
+              isViteWs = true;
+            }
+
+            if (isViteWs) {
+              return new DummyWebSocket(url, protocols);
+            }
+            return new OriginalWebSocket(url, protocols);
+          };
+          window.WebSocket.prototype = OriginalWebSocket.prototype;
+          window.WebSocket.CONNECTING = 0;
+          window.WebSocket.OPEN = 1;
+          window.WebSocket.CLOSING = 2;
+          window.WebSocket.CLOSED = 3;
+        }
+      })();
+    </script>
+    <script>
+      (function() {
+        try {
+          var savedTheme = localStorage.getItem('ceylon_organics_theme_mode');
+          if (savedTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.style.colorScheme = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0a0f1d] dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+    <div id="root">
+      <div id="boot-launch-shell" style="display:none;min-height:100vh;padding:28px 24px;flex-direction:column;justify-content:space-between;font-family:'Plus Jakarta Sans','DM Sans',system-ui,-apple-system,sans-serif;max-width:64rem;margin:0 auto;box-sizing:border-box;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img id="boot-launch-logo" alt="" style="display:none;width:36px;height:36px;border-radius:10px;object-fit:contain;padding:3px;border:1px solid rgba(148,163,184,0.25);background:#fff;" />
+          <div id="boot-launch-monogram" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;background:#047857;letter-spacing:0.02em;">C</div>
+          <div id="boot-launch-brand" style="font-size:14px;font-weight:600;line-height:1.25;letter-spacing:-0.01em;">Ceylon Organics</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;gap:32px;margin:24px 0;">
+          <div style="aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:rgba(148,163,184,0.14);">
+            <img id="boot-launch-visual" src="/images/preloader/preloader-spice-harvest.jpg" alt="Ceylon Organics" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div style="text-align:left;">
+            <div id="boot-launch-kicker" style="font-size:12px;font-weight:600;letter-spacing:0.04em;color:#047857;margin-bottom:10px;">Spices, Condiments &amp; Essential Oils</div>
+            <div id="boot-launch-headline" style="font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:600;line-height:1.15;letter-spacing:-0.01em;margin-bottom:12px;">Discover Ceylon Organics</div>
+            <div id="boot-launch-subtext" style="font-size:15px;line-height:1.6;opacity:0.78;max-width:28rem;">Rare craft and signature quality—now unveiling for your table.</div>
+          </div>
+        </div>
+        <div style="width:100%;height:4px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden;">
+          <div id="boot-launch-bar" style="width:28%;height:100%;border-radius:999px;background:#047857;transition:width 0.4s ease;"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function() {
+        try {
+          var path = window.location.pathname || '';
+          var search = window.location.search || '';
+          var hash = window.location.hash || '';
+          var isAdminPath = path.indexOf('/admin') === 0 || path.indexOf('/superadmin') === 0 || path.indexOf('/onboarding') === 0 || search.indexOf('superadmin') !== -1 || hash.indexOf('superadmin') !== -1;
+          var hasAdminSession = sessionStorage.getItem('admin_portal_active') === 'true' || sessionStorage.getItem('superadmin_portal_active') === 'true';
+          if (isAdminPath || hasAdminSession) return;
+
+          var raw = localStorage.getItem('ceylon_organics_preloader_snapshot_v1');
+          var snap = raw ? JSON.parse(raw) : null;
+          if (snap && snap.enabled === false) return;
+
+          var shell = document.getElementById('boot-launch-shell');
+          if (!shell) return;
+          shell.style.display = 'flex';
+
+          if (!snap || snap.v !== 1) return;
+          var primary = /^#[0-9a-f]{3,8}$/i.test(String(snap.primaryColor || '')) ? snap.primaryColor : '#047857';
+          var brandEl = document.getElementById('boot-launch-brand');
+          var monoEl = document.getElementById('boot-launch-monogram');
+          var logoEl = document.getElementById('boot-launch-logo');
+          var visualEl = document.getElementById('boot-launch-visual');
+          var kickerEl = document.getElementById('boot-launch-kicker');
+          var headlineEl = document.getElementById('boot-launch-headline');
+          var subEl = document.getElementById('boot-launch-subtext');
+          var barEl = document.getElementById('boot-launch-bar');
+
+          var bName = typeof snap.businessName === 'string' && snap.businessName ? snap.businessName : 'Ceylon Organics';
+          if (brandEl) brandEl.textContent = bName;
+          if (monoEl) {
+            monoEl.textContent = bName.charAt(0).toUpperCase();
+            monoEl.style.background = primary;
+          }
+          if (kickerEl) kickerEl.style.color = primary;
+          if (barEl) barEl.style.background = primary;
+
+          var firstMsg = Array.isArray(snap.messages) && snap.messages.length > 0 ? snap.messages[0] : null;
+          if (firstMsg) {
+            if (kickerEl && typeof firstMsg.kicker === 'string') kickerEl.textContent = firstMsg.kicker;
+            if (headlineEl && typeof firstMsg.headline === 'string') headlineEl.textContent = firstMsg.headline;
+            if (subEl && typeof firstMsg.subtext === 'string') subEl.textContent = firstMsg.subtext;
+            var imgCandidate = typeof firstMsg.imageUrl === 'string' ? firstMsg.imageUrl.trim() : (typeof snap.heroFallbackImage === 'string' ? snap.heroFallbackImage.trim() : '');
+            if (visualEl && imgCandidate && /^(\/[^/]|https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$)/i.test(imgCandidate)) {
+              visualEl.src = imgCandidate;
+              visualEl.alt = (firstMsg.headline || bName);
+            }
+          }
+
+          if (logoEl && snap.showBrandLogo !== false && typeof snap.logoUrl === 'string') {
+            var u = snap.logoUrl.trim();
+            if (/^(\/[^/]|https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$)/i.test(u)) {
+              logoEl.src = u;
+              logoEl.alt = bName + ' logo';
+              logoEl.style.display = 'block';
+              if (monoEl) monoEl.style.display = 'none';
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,658 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Iskoola Pota", "Nirmala UI", "Noto Sans Sinhala", "Latha", "Tamil MN", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Cormorant Garamond", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+:root {
+  --bg-page: #fdfdfb;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f8fafc;
+  --bg-surface-elevated: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --border-main: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --input-placeholder: #94a3b8;
+  --overlay-bg: rgba(15, 23, 42, 0.6);
+  --focus-ring: #059669;
+}
+
+.dark, [data-theme="dark"] {
+  --bg-page: #0a0f1d;
+  --bg-surface: #111827;
+  --bg-surface-subtle: #1e293b;
+  --bg-surface-elevated: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+  --border-main: #334155;
+  --border-subtle: #1e293b;
+  --input-bg: #1e293b;
+  --input-border: #475569;
+  --input-placeholder: #64748b;
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+  --focus-ring: #10b981;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Form Input & Textarea Visibility Guarantee - Layered in @layer base so Tailwind text-* utilities always win */
+@layer base {
+  input, textarea, select {
+    color: #0f172a;
+    caret-color: #059669;
+    pointer-events: auto;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+  }
+
+  input[readonly], textarea[readonly] {
+    opacity: 1;
+  }
+
+  .dark input,
+  .dark textarea,
+  .dark select,
+  [data-theme="dark"] input,
+  [data-theme="dark"] textarea,
+  [data-theme="dark"] select {
+    color: #f8fafc;
+    caret-color: #10b981;
+  }
+
+  /* Explicit light background inputs inside dark mode containers */
+  .dark input.bg-white,
+  .dark input.bg-slate-50,
+  .dark textarea.bg-white,
+  .dark textarea.bg-slate-50,
+  .dark select.bg-white,
+  .dark select.bg-slate-50,
+  [data-theme="dark"] input.bg-white,
+  [data-theme="dark"] input.bg-slate-50,
+  [data-theme="dark"] textarea.bg-white,
+  [data-theme="dark"] textarea.bg-slate-50,
+  [data-theme="dark"] select.bg-white,
+  [data-theme="dark"] select.bg-slate-50 {
+    color: #0f172a;
+    caret-color: #059669;
+  }
+
+  /* Explicit dark background inputs in light or dark mode (ignores dark:bg-* prefixed classes) */
+  :is(input, textarea, select):is(
+    [class^="bg-slate-800"], [class*=" bg-slate-800"],
+    [class^="bg-slate-900"], [class*=" bg-slate-900"],
+    [class^="bg-slate-950"], [class*=" bg-slate-950"],
+    .bg-black
+  ) {
+    color: #ffffff;
+    caret-color: #10b981;
+  }
+}
+
+/* Autofill text color normalization */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: #0f172a !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active,
+[data-theme="dark"] input:-webkit-autofill,
+[data-theme="dark"] input:-webkit-autofill:hover,
+[data-theme="dark"] input:-webkit-autofill:focus,
+[data-theme="dark"] input:-webkit-autofill:active,
+input[class^="bg-slate-800"]:-webkit-autofill,
+input[class*=" bg-slate-800"]:-webkit-autofill,
+input[class^="bg-slate-900"]:-webkit-autofill,
+input[class*=" bg-slate-900"]:-webkit-autofill,
+input[class^="bg-slate-950"]:-webkit-autofill,
+input[class*=" bg-slate-950"]:-webkit-autofill,
+.bg-slate-800 input:-webkit-autofill,
+.bg-slate-900 input:-webkit-autofill,
+.bg-slate-950 input:-webkit-autofill {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #10b981 !important;
+}
+
+.dark body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
+/* Responsive media & prevent layout overflow */
+img, video, canvas, svg, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent tables and code blocks from expanding parent container width */
+table {
+  max-width: 100%;
+}
+
+.overflow-x-auto > table,
+.overflow-auto > table {
+  max-width: none;
+  min-width: 100%;
+}
+
+pre, code {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Accessibility: Consistent visible focus indicator for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+/* Touch targets: Ensure accessible vertical tap target sizes on touch devices without breaking narrow grids */
+@media (pointer: coarse) {
+  button, 
+  [role="button"], 
+  a, 
+  select {
+    min-height: 36px;
+  }
+}
+
+/* Mobile (< 640px) Dashboard Word-Break, Button Wrapping & Zero-Overflow Safeguards */
+@media (max-width: 639px) {
+  .admin-portal-root,
+  .customer-dashboard-root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .admin-portal-root main,
+  .customer-dashboard-root main,
+  .admin-portal-root section,
+  .customer-dashboard-root section,
+  .admin-portal-root [role="dialog"] > div,
+  .customer-dashboard-root [role="dialog"] > div {
+    max-width: 100%;
+  }
+
+  /* Wrap long button labels, badges, and text lines cleanly at word boundaries without crushing columns to 1 character */
+  .admin-portal-root button,
+  .admin-portal-root [role="button"],
+  .admin-portal-root a,
+  .customer-dashboard-root button,
+  .customer-dashboard-root [role="button"],
+  .customer-dashboard-root a {
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    word-break: normal;
+    max-width: 100%;
+    height: auto;
+    line-height: 1.3;
+  }
+
+  .admin-portal-root h1,
+  .admin-portal-root h2,
+  .admin-portal-root h3,
+  .admin-portal-root h4,
+  .admin-portal-root h5,
+  .admin-portal-root p,
+  .admin-portal-root label,
+  .admin-portal-root span,
+  .customer-dashboard-root h1,
+  .customer-dashboard-root h2,
+  .customer-dashboard-root h3,
+  .customer-dashboard-root h4,
+  .customer-dashboard-root h5,
+  .customer-dashboard-root p,
+  .customer-dashboard-root label,
+  .customer-dashboard-root span {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  /* Keep horizontal scroll tables readable instead of collapsing cells to 1-char vertical columns */
+  .admin-portal-root .overflow-x-auto table,
+  .admin-portal-root .overflow-auto table,
+  .customer-dashboard-root .overflow-x-auto table,
+  .customer-dashboard-root .overflow-auto table {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .admin-portal-root table th,
+  .admin-portal-root table td,
+  .customer-dashboard-root table th,
+  .customer-dashboard-root table td {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .admin-portal-root .truncate,
+  .customer-dashboard-root .truncate {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .admin-portal-root .whitespace-nowrap,
+  .customer-dashboard-root .whitespace-nowrap {
+    white-space: normal !important;
+  }
+
+  /* Prevent flex & grid children from pushing containers wider than mobile viewport */
+  .admin-portal-root .flex > *,
+  .admin-portal-root .grid > *,
+  .customer-dashboard-root .flex > *,
+  .customer-dashboard-root .grid > * {
+    min-width: 0;
+  }
+}
+
+/* Accessible Screen Reader Only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #invoice-print-area, #invoice-print-area * {
+    visibility: visible;
+  }
+  #invoice-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 20px !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  html, body {
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  ::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  * {
+    scrollbar-width: none !important;
+  }
+}
+
+/* Public Interface Content Protection (Anti-Select, Anti-Copy, Anti-Drag) */
+.public-content-protected {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.public-content-protected img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Strictly preserve text selection inside forms, inputs, and search bars */
+.public-content-protected input,
+.public-content-protected textarea,
+.public-content-protected [contenteditable="true"],
+.allow-user-select {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Accessible, persistently styled shopping cart drawer scrollbar */
+.cart-scrollable-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+.dark .cart-scrollable-body {
+  scrollbar-color: #64748b #1e293b;
+}
+.cart-scrollable-body::-webkit-scrollbar {
+  width: 7px;
+}
+.cart-scrollable-body::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+.dark .cart-scrollable-body::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+.cart-scrollable-body::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 9999px;
+}
+.dark .cart-scrollable-body::-webkit-scrollbar-thumb {
+  background-color: #64748b;
+}
+
+/* Universal Responsive Modal & Dialog Scrolling Guarantees (Mobile, Tablet, Desktop) */
+[role="dialog"],
+dialog,
+.modal-overlay,
+.modal-backdrop {
+  overscroll-behavior: contain;
+}
+
+.modal-container,
+[role="dialog"]:not(#invoice-print-area) > div:not([class*="fixed"]):not([class*="h-full"]):not([class*="h-screen"]):not([class*="h-dvh"]) {
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overscroll-behavior: contain;
+}
+
+.modal-container:not(:has(.overflow-y-auto)),
+[role="dialog"]:not(#invoice-print-area) > div:not([class*="fixed"]):not([class*="h-full"]):not([class*="h-screen"]):not([class*="h-dvh"]):not(:has(.overflow-y-auto)) {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-height: 540px) {
+  .modal-container,
+  [role="dialog"]:not(#invoice-print-area) > div:not([class*="fixed"]):not([class*="h-full"]):not([class*="h-screen"]):not([class*="h-dvh"]) {
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 640px) {
+  .modal-container,
+  [role="dialog"]:not(#invoice-print-area) > div:not([class*="fixed"]):not([class*="h-full"]):not([class*="h-screen"]):not([class*="h-dvh"]) {
+    max-height: calc(100vh - 3rem);
+    max-height: calc(100dvh - 3rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .modal-container,
+  [role="dialog"]:not(#invoice-print-area) > div:not([class*="fixed"]):not([class*="h-full"]):not([class*="h-screen"]):not([class*="h-dvh"]) {
+    max-height: min(90vh, calc(100vh - 3rem));
+    max-height: min(90dvh, calc(100dvh - 3rem));
+  }
+}
+
+@media print {
+  .modal-container,
+  [role="dialog"],
+  [role="dialog"] > div {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Modal scrollable bodies */
+.modal-scrollable-body,
+[role="dialog"] .overflow-y-auto,
+.dialog-content-scroll {
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+.dark .modal-scrollable-body,
+.dark [role="dialog"] .overflow-y-auto,
+.dark .dialog-content-scroll {
+  scrollbar-color: #64748b #1e293b;
+}
+.modal-scrollable-body::-webkit-scrollbar,
+[role="dialog"] .overflow-y-auto::-webkit-scrollbar,
+.dialog-content-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scrollable-body::-webkit-scrollbar-track,
+[role="dialog"] .overflow-y-auto::-webkit-scrollbar-track,
+.dialog-content-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+.dark .modal-scrollable-body::-webkit-scrollbar-track,
+.dark [role="dialog"] .overflow-y-auto::-webkit-scrollbar-track,
+.dark .dialog-content-scroll::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+.modal-scrollable-body::-webkit-scrollbar-thumb,
+[role="dialog"] .overflow-y-auto::-webkit-scrollbar-thumb,
+.dialog-content-scroll::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 9999px;
+}
+.dark .modal-scrollable-body::-webkit-scrollbar-thumb,
+.dark [role="dialog"] .overflow-y-auto::-webkit-scrollbar-thumb,
+.dark .dialog-content-scroll::-webkit-scrollbar-thumb {
+  background-color: #64748b;
+}
+
+/* Accessible Horizontal Tabs Scrollbar (Requirement A3) */
+.tabs-scrollable-bar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.dark .tabs-scrollable-bar {
+  scrollbar-color: #475569 transparent;
+}
+.tabs-scrollable-bar::-webkit-scrollbar {
+  height: 5px;
+}
+.tabs-scrollable-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tabs-scrollable-bar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark .tabs-scrollable-bar::-webkit-scrollbar-thumb {
+  background-color: #475569;
+}
+
+/* Native Date Input Accessibility & Indicator Theme Support (Requirement D3) */
+input[type="date"] {
+  color-scheme: light dark;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Dedicated Right-Hand Vertical Scroller for Login, Password Change & Recovery Windows */
+.login-window-viewport {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.login-window-scroll {
+  overflow-y: scroll !important;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  max-height: min(82vh, 660px);
+  max-height: min(82dvh, 660px);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: auto;
+  scrollbar-color: #64748b #e2e8f0;
+}
+
+.dark .login-window-scroll,
+.login-window-scroll-dark {
+  scrollbar-color: #10b981 #1e293b;
+}
+
+.login-window-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+
+.login-window-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 1px solid #e2e8f0;
+  border-radius: 0 12px 12px 0;
+}
+
+.dark .login-window-scroll::-webkit-scrollbar-track,
+.login-window-scroll-dark::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-left: 1px solid #1e293b;
+}
+
+.login-window-scroll::-webkit-scrollbar-thumb {
+  background-color: #64748b;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+}
+
+.login-window-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #059669;
+}
+
+.dark .login-window-scroll::-webkit-scrollbar-thumb,
+.login-window-scroll-dark::-webkit-scrollbar-thumb {
+  background-color: #475569;
+  border: 2px solid #0f172a;
+}
+
+.dark .login-window-scroll::-webkit-scrollbar-thumb:hover,
+.login-window-scroll-dark::-webkit-scrollbar-thumb:hover {
+  background-color: #10b981;
+}
+
+/* Storefront Launch Preloader Compositor-Only Motion */
+@keyframes preloader-crossfade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes preloader-slide-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes preloader-ken-burns-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.07) translate3d(0, 0, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes preloader-caption-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.preloader-anim-crossfade {
+  animation: preloader-crossfade-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.preloader-anim-slide-fade {
+  animation: preloader-slide-fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.preloader-anim-ken-burns {
+  animation: preloader-ken-burns-in 3.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.preloader-caption-rise {
+  animation: preloader-caption-rise 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-anim-crossfade,
+  .preloader-anim-slide-fade,
+  .preloader-anim-ken-burns,
+  .preloader-caption-rise {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+

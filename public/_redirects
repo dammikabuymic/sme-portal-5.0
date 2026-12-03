@@ -1,0 +1,2 @@
+# Redirect all SPA routes to index.html so client-side routing works on Cloudflare Pages
+/*    /index.html   200
